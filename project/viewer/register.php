@@ -83,6 +83,13 @@
       font-size: 17px;
     }
 
+    .error-message 
+    {
+      color: #e74c3c;
+      padding: 0px;
+      margin-bottom: 0px;
+    }
+
   </style>
 </head>
 
@@ -92,7 +99,7 @@
   <main>
     <div class = "container">
       <h2>Start your journey with us! <br> Only on BookVerse!</h2>
-      <form class = "register_data" action = "index.php?controller=Register&action=register" method = "POST">
+      <form class = "register_data" action = "index.php?controller=Register&action=registerReader" method = "POST">
 
         <label for = "first_name">First name:</label><br>
         <input type = "text" id = "first_name" name = "first_name" required><br>
@@ -108,6 +115,14 @@
 
         <label for="password">Password:</label><br>
         <input type="password" id="password2" name="password2" required><br>
+
+        <?php
+          if (isset($_SESSION['error'])) 
+          {
+              echo "<div class='error-message'>" . htmlspecialchars($_SESSION['error']) . "</div>";
+              unset($_SESSION['error']);
+          }
+        ?>
 
         <input type="submit" value = "Create account">
       </form>
