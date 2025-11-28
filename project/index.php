@@ -1,14 +1,14 @@
 <?php
   //THE ROUTER OF THE MODEL
   //IT IS EXECUTED EACH TIME A HTTP REQUEST IS SENT
-  
+
   session_start();
 
   $controllerName = $_GET['controller'] ?? 'Home';
   $actionName     = $_GET['action'] ?? 'index';
 
   // include the controller
-  require_once "/controller/{$controllerName}Controller.php";
+  require_once "controller/{$controllerName}Controller.php";
 
   $controllerClass = $controllerName . "Controller";
   $controller = new $controllerClass();
