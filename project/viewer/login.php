@@ -1,6 +1,3 @@
-<?php
-session_start();
-?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -115,7 +112,7 @@ session_start();
       <h1>Welcome to BookVerse!</h1>
       <p style = "margin-bottom:30px;">A world of stories at your fingertips.</p>
 
-      <form action="/controller/loginController.php" method = "POST" class = "login_form">
+      <form action="index.php?controller=Login&action=authenticate" method = "POST" class = "login_form">
         <h4>Join us to connect with stories that inspire!</h4>
         <input type="text" id="email" name="email" placeholder = "Email">
         <br>
@@ -129,7 +126,7 @@ session_start();
       </form>
 
       <h4>No account? Start your journey in BookVerse!</h4>
-      <button class = "register_button" onclick="window.location.href='/viewer/register.php'">Register now</button>
+      <button class = "register_button" onclick="window.location.href='index.php?controller=Register&action=index'">Register now</button>
 
     </div>
   </main>
