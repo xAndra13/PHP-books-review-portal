@@ -103,11 +103,11 @@
         <label for = "email">Email:</label><br>
         <input type = "email" id = "email" name = "email" required><br>
 
-        <label for = "password">Password:</label><br>
-        <input type = "password" id = "email" name = "email" required><br>
+        <label for="password">Password:</label><br>
+        <input type="password" id="password1" name="password1" required><br>
 
-        <label for = "password">Password:</label><br>
-        <input type = "password" id = "email" name = "email" required><br>
+        <label for="password">Password:</label><br>
+        <input type="password" id="password2" name="password2" required><br>
 
         <input type="submit" value = "Create account">
       </form>
