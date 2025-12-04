@@ -26,11 +26,30 @@ class UserModel
         ]);
     }
 
+    // find a user by the email
     public function findByEmail($email) 
     {
         $stmt = $this->db->prepare("SELECT * FROM users WHERE email = :email");
         $stmt->execute([':email' => $email]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    // validate credentials
+    public function validateUser($email, $password)
+    {
+        $user = $this->findByEmail($email);
+
+        if (!$user) 
+        {
+            return false;
+        }
+
+        if (!password_verify($password, $user['password'])) 
+        {
+            return false;
+        }
+
+        return true;
     }
 }
 ?>
