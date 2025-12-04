@@ -11,31 +11,43 @@ class LoginController
     {
         require_once __DIR__ . "/../model/UserModel.php";
 
-        $email = $_POST['email'] ?? '';
-        $password = $_POST['password'] ?? '';
+        $email = $_POST['email'] ?? null; 
+        $password = $_POST['password'] ?? null;
 
-        // verifică dacă câmpurile sunt completate
-        foreach ($_POST as $key => $value) 
+        // check if fields are completed
+        if(!$email || !$password)
         {
-            if ($value === '') 
-            {
-                $_SESSION["error"] = "All fields must be filled!";
-                header("Location: ../viewer/login.php");
-                exit();
-            }
+            $_SESSION["error"] = "All fields must be filled!";
+            header("Location: index.php?controller=Login&action=index");
+            exit();
         }
 
-        // verifică credențialele
+        // check credentials
         $userModel = new UserModel();
-        if ($userModel->validateUser($email, $password)) {
-            $_SESSION["email"] = $email;
-            header("Location: ../viewer/dashboard.php");
+        
+        if ($userModel->validateUser($email, $password)) 
+        {
+            $user_info = $userModel->findByEmail($email);
+            
+            $_SESSION["user_email"] = $user_info['email'];
+            $_SESSION["first_name"] = $user_info['first_name'];
+            $_SESSION["last_name"] = $user_info['last_name'];
+
+            header("Location: index.php?controller=Dashboard&action=index");
             exit();
-        } else {
+        } 
+        else 
+        {
             $_SESSION["error"] = "Incorrect email or password!";
-            header("Location: ../viewer/login.php");
+            header("Location: index.php?controller=Login&action=index");
             exit();
         }
+    }
+
+    // TO DO
+    public function logOut()
+    {
+
     }
 }
 
