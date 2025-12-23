@@ -1,6 +1,3 @@
-<?php
-session_start();
-?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -62,7 +59,8 @@ session_start();
       margin-top: 50px;
     }
 
-    input[type="text"]
+    input[type="text"],
+    [type="password"]
     {
       width: 100%;
       padding: 14px;
@@ -104,6 +102,11 @@ session_start();
       font-weight: bold;
     }
 
+    .success-message 
+    {
+      color: #018d3bff;
+    }
+
   </style>
 </head>
 
@@ -115,11 +118,19 @@ session_start();
       <h1>Welcome to BookVerse!</h1>
       <p style = "margin-bottom:30px;">A world of stories at your fingertips.</p>
 
-      <form action="/controller/loginController.php" method = "POST" class = "login_form">
+      <?php
+        if (isset($_SESSION['success'])) 
+        {
+            echo "<div class='success-message'>" . htmlspecialchars($_SESSION['success']) . "</div>";
+            unset($_SESSION['success']);
+        }
+      ?>
+
+      <form action="index.php?controller=Login&action=authenticate" method = "POST" class = "login_form">
         <h4>Join us to connect with stories that inspire!</h4>
         <input type="text" id="email" name="email" placeholder = "Email">
         <br>
-        <input type="text" id="password" name="password" placeholder = "Password">
+        <input type="password" id="password" name="password" placeholder = "Password">
         <br><br>
         <input type="submit" value="Login">
 
@@ -129,7 +140,7 @@ session_start();
       </form>
 
       <h4>No account? Start your journey in BookVerse!</h4>
-      <button class = "register_button" onclick="window.location.href='/viewer/register.php'">Register now</button>
+      <button class = "register_button" onclick="window.location.href='index.php?controller=Register&action=index'">Register now</button>
 
     </div>
   </main>
