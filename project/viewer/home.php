@@ -122,7 +122,7 @@
       padding: 15px;
     }
 
-    button[name="search_button"]
+    input[name="search_button"]
     {
       flex: 0 0 70px;
       height: 30px;
@@ -212,9 +212,18 @@
 
       <div class = "content news">
         <div class = "search">
-          <form action="/controller/searchController.php" method="GET" class="search-bar">
-            <input type="text" name="search_input" placeholder="Search for a book or author..." required>
-            <button name = "search_button" type="submit">Search</button>
+
+          <!-- This form sends an additional value besides controller and action via GET (not POST)
+              by sending the request as a query, some browsers override the url and
+              controller and action is not send, only search_input parameter
+              
+              This method overcomes this problem (why tho?)-->
+          <form action="index.php" method="GET" class="search-bar"> 
+            <input type="hidden" name="controller" value="Search"> 
+            <input type="hidden" name="action" value="search_books">
+
+            <input type="text" name="search_input" placeholder="Search for a book..." required>
+            <input name = "search_button" type="submit" value="Search">
           </form>
 
           <h5 style = "margin-left: 10px; margin-bottom: 10px;">SEARCH BY GENRE</h5>
