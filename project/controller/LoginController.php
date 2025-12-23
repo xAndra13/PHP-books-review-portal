@@ -29,9 +29,10 @@ class LoginController
         {
             $user_info = $userModel->findByEmail($email);
             
-            $_SESSION["user_email"] = $user_info['email'];
-            $_SESSION["first_name"] = $user_info['first_name'];
-            $_SESSION["last_name"] = $user_info['last_name'];
+            $_SESSION["user"]["logged_in"] = true;
+            $_SESSION["user"]["user_email"] = $user_info['email'];
+            $_SESSION["user"]["first_name"] = $user_info['first_name'];
+            $_SESSION["user"]["last_name"] = $user_info['last_name'];
 
             header("Location: index.php?controller=Dashboard&action=index");
             exit();
