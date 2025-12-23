@@ -48,7 +48,11 @@ class LoginController
     // TO DO
     public function logOut()
     {
+        session_unset();
+        session_destroy();
 
+        header("Location: index.php?controller=Login&action=index");
+        exit();
     }
 }
 
